@@ -55,8 +55,9 @@ log the raw token, its length, or a hash. Log access must be least-privilege.
 
 ## Native platform observability
 
-`wrangler.jsonc` enables observability, logs, invocation logs and traces. Logs and
-traces persist natively with `head_sampling_rate: 1` (100%).
+`wrangler.jsonc` enables observability, logs, invocation logs and traces. Native
+log sampling is 100% in production and 10% in staging. Trace sampling remains
+2% in both environments.
 `observability.redact_query_string: true` removes request query strings, including
 `rt`, from platform logs and traces. Sampling is not a privacy control. The config
 regression test freezes all these values and the absence of external destinations.

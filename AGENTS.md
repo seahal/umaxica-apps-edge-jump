@@ -1,29 +1,19 @@
-# Repository instructions
+# Edge Jump
 
-## pnpm workflow
+Jump is a stateless Hono redirect Worker. Use the signed redirect contract and approved
+source-to-destination mappings in `README.md` when changing request handling.
 
-- Use pnpm exclusively for dependency management and task execution.
-- Install with `pnpm install --frozen-lockfile` in CI and `pnpm install` when intentionally updating the lockfile.
-- Run tools through `package.json` scripts (`pnpm run <script>`) or `pnpm exec <binary>`.
-- Do not use npm, Yarn, or Corepack. Use Vite Plus through pnpm scripts or pnpm exec.
-- Before handoff, run format, lint, typecheck, and unit-test scripts.
+## Development and verification
+
+- Use pnpm for dependencies and task execution, including Vite Plus. Run scripts as
+  `pnpm run <script>` and local binaries as `pnpm exec <binary>`. Do not use npm, Yarn or Corepack.
+- Install with `pnpm install --frozen-lockfile` in CI. Use `pnpm install` when intentionally
+  updating the lockfile. Keep implementation limited to the current requirement.
+- Before handoff run `pnpm run format:check`, `pnpm run lint:check`, `pnpm run typecheck`
+  and `pnpm run test`. The test suite also checks evidence layout.
 
 ## Evidence
 
-Completed tests, validations, verifications, audits, security checks and
-performance checks leave a short record in `evidence/` when retaining the result
-is useful. Records describe work that was actually performed — never plans,
-intentions, or unverified claims. A check that could not be completed is
-recorded as such, with the reason and whatever was observed.
-
-- `evidence/` is flat; no subdirectories.
-- Only `.md` files.
-- `YYYY-MM-DD-<topic>.md`, ISO date, lowercase hyphenated topic.
-- No raw logs, screenshots, binaries, archives, dumps, generated reports or
-  other large artifacts. Summarize them, and cite the commands, identifiers,
-  hashes, measurements and excerpts that carry the result.
-- Enforced by `pnpm run test` (`test/evidence-layout.test.ts`).
-
-## Design principle
-
-Follow YAGNI: implement only current requirements and avoid speculative abstractions.
+When retaining a check, record the actual command, result and useful identifiers in flat
+`evidence/YYYY-MM-DD-<topic>.md` with a lowercase hyphenated topic. Summarize large output.
+For a blocked check, record what was observed and why it stopped.

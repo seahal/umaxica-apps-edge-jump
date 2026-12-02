@@ -3200,7 +3200,7 @@ describe('UMAXICA title contract', () => {
     expect(obs.redact_query_string).toBe(true);
     expect(obs.logs).toMatchObject({
       enabled: true,
-      head_sampling_rate: 0.1,
+      head_sampling_rate: 1,
       invocation_logs: true,
       persist: true,
     });
