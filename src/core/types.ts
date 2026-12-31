@@ -12,10 +12,10 @@ export type RuntimeInfo = {
 
 /**
  * Deployment the Worker runs as. It selects only the JOSE `typ` pair: staging
- * enforces the explicit types, production keeps schema-1 `JWT` until the
+ * and development enforce the explicit types, production keeps schema-1 `JWT` until the
  * coordinated Rails migration. Each deployment accepts exactly one value.
  */
-export type JumpEnvironment = 'production' | 'staging';
+export type JumpEnvironment = 'production' | 'staging' | 'development';
 
 export type JumpConfig = {
   serviceOrigin: string;

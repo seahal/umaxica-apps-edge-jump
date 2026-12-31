@@ -10,6 +10,7 @@ export type TokenTypes = {
 const TOKEN_TYPES: Record<JumpEnvironment, TokenTypes> = {
   production: { inbound: 'JWT', outbound: 'JWT' },
   staging: { inbound: 'jump-request+jwt', outbound: 'jump-return+jwt' },
+  development: { inbound: 'jump-request+jwt', outbound: 'jump-return+jwt' },
 };
 
 export function tokenTypes(environment: JumpEnvironment): TokenTypes {
@@ -17,5 +18,5 @@ export function tokenTypes(environment: JumpEnvironment): TokenTypes {
 }
 
 export function isJumpEnvironment(value: unknown): value is JumpEnvironment {
-  return value === 'production' || value === 'staging';
+  return value === 'production' || value === 'staging' || value === 'development';
 }

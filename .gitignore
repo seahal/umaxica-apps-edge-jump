@@ -188,3 +188,6 @@ wrangler-secrets.json
 # direnv: credentials and per-machine overrides (never commit)
 /.envrc.credential
 /.envrc.local
+
+# cf CLI
+.cloudflare/

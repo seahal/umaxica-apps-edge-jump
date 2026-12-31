@@ -3212,8 +3212,8 @@ describe('UMAXICA title contract', () => {
   test('cloudflare jump limiter uses the net/jump namespace and internal port 5209', () => {
     // jump.umaxica.net is the net/jump Global surface: TLD 52, surface 09,
     // region 00 → production namespace 520900. The Cloudflare development
-    // server listens on that same four-digit port rather than Wrangler's
-    // generic 8787. Limit and period stay 600/60; this guard is allocation
+    // server (`cf dev`, port set in wrangler.config.ts) listens on that same
+    // four-digit port rather than Wrangler's generic 8787. Limit and period stay 600/60; this guard is allocation
     // identity, not budget tuning.
     const wranglerPath = new URL('../wrangler.jsonc', import.meta.url);
     const wrangler = JSON.parse(
@@ -3225,11 +3225,9 @@ describe('UMAXICA title contract', () => {
         simple?: { limit?: number; period?: number };
       }>;
     };
-    const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')) as {
-      scripts?: { 'cloudflare:dev'?: string };
-    };
+    const bundler = readFileSync(new URL('../wrangler.config.ts', import.meta.url), 'utf8');
 
-    expect(pkg.scripts?.['cloudflare:dev']).toMatch(/--port 5209\b/);
+    expect(bundler).toMatch(/\bport: 5209\b/);
     expect(wrangler.ratelimits).toEqual([
       {
         name: 'JUMP_RATE_LIMITER',

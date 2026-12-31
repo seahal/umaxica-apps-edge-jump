@@ -140,6 +140,17 @@ describe('explicit typing per deployment', () => {
     ).resolves.toBeDefined();
   });
 
+  test('development uses the staging typ pair', async () => {
+    const { app: development } = app('development');
+    const rt = await rawToken(header('development'), claims());
+    const response = await development.request(`${JUMP}/?rt=${rt}`, { headers: NAV });
+    expect(response.status).toBe(302);
+    const outbound = new URL(String(response.headers.get('Location'))).searchParams.get('rt');
+    expect(decodeProtectedHeader(String(outbound)).typ).toBe('jump-return+jwt');
+    const legacy = await rawToken(header('development', { typ: 'JWT' }), claims());
+    await expectDenied(await development.request(`${JUMP}/?rt=${legacy}`, { headers: NAV }));
+  });
+
   test('production keeps schema-1 JWT in and out', async () => {
     const { app: production } = app('production');
     const response = await production.request(

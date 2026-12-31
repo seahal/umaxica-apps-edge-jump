@@ -110,13 +110,24 @@ pnpm run test:worker
 pnpm run cloudflare:check
 ```
 
-`cloudflare:check` is `wrangler deploy --dry-run`, with no upload. Local browser
+`cloudflare:check` is `cf deploy --dry-run`, with no upload. Worker settings live in
+`cloudflare.config.ts` (`--mode staging` selects staging); `wrangler.config.ts` holds
+Wrangler bundler build settings. Local browser
 and Worker tests use nonproduction generated keys and the production validation
 rules. `test:worker` runs the built Worker under local workerd (Miniflare)
 against the production origin graph.
 
 Generate a nonproduction PS256 key pair into a new empty directory with
 `pnpm run keys:generate -- <directory> [kid]`.
+
+Deployment signing keys are created on the operator PC, never on a shared
+workstation. Sign in with `cf auth login` to the deployment's account, then run
+`pnpm run keys:provision -- development`. It generates the pair in a temporary
+directory, deploys with the private key, kid and public JWKS as the
+`UMAXICA_JUMP_PRIVATE_KEY_PEM`, `UMAXICA_JUMP_PRIVATE_KEY_KID` and
+`UMAXICA_JUMP_PUBLIC_JWKS` secrets, and removes the temporary directory. Nothing
+is written to the repository; Jump serves the public JWKS. Development,
+staging and production each have their own key; never copy one between them.
 
 ## Deployment Verification
 
